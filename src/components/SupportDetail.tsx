@@ -17,7 +17,7 @@ export const SupportDetail: React.FC<SupportDetailProps> = ({ message, onBack })
                 Message Details
             </h1>
 
-            <div className="w-full rounded-none border border-[var(--border)] shadow-[0px_1px_1.75px_0px_#0000000d] bg-[var(--card)] flex flex-col">
+            <div className="w-full rounded-[var(--radius-m)] overflow-hidden border border-[var(--border)] shadow-[var(--shadow-soft)] bg-[var(--card)] flex flex-col">
                 {/* Card Header */}
                 <div className="w-full p-[32px] flex flex-col gap-[8px] justify-center border-b border-[var(--border)]">
                     <div className="text-[20px] font-[600] text-[var(--foreground)] font-primary">

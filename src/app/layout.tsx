@@ -1,19 +1,16 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Raleway } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+// The app's typeface.
+const raleway = Raleway({
+  variable: "--font-raleway",
   subsets: ["latin"],
-});
-
-const jetbrains = JetBrains_Mono({
-  variable: "--font-jetbrains",
-  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "800"],
 });
 
 export const metadata: Metadata = {
-  title: "Admin Dashboard",
+  title: "DoYou Admin",
   description: "Admin dashboard for managing support, flagged content, and hobbies.",
 };
 
@@ -25,7 +22,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="h-full">
       <body
-        className={`${inter.variable} ${jetbrains.variable} antialiased h-full bg-[var(--background)] text-[var(--foreground)]`}
+        className={`${raleway.variable} antialiased h-full bg-[var(--background)] text-[var(--foreground)]`}
       >
         {children}
       </body>

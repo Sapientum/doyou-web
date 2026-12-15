@@ -1,44 +1,51 @@
 @import "tailwindcss";
 
+/* DoYou app palette (app src/colors.ts · Figma color/*):
+   background #FFFBF3 · cream #FFF9EE · sand #D4BC9A · sage #838C83 · muted #7A6E62 · profile #594B3D · clay #B5583F */
 :root {
-  --background: #111111;
-  --foreground: #FFFFFF;
-  --accent: #111111;
-  --accent-foreground: #F2F3F0;
+  --background: #FFFBF3;
+  --foreground: #594B3D;
+  --accent: #838C83;
+  --accent-foreground: #FFF9EE;
   --black: #000000;
-  --border: #2E2E2E;
-  --card: #1A1A1A;
-  --card-foreground: #FFFFFF;
-  --color-error: #24100B;
-  --color-error-foreground: #FF5C33;
-  --color-info: #222229;
-  --color-info-foreground: #B2B2FF;
-  --color-success: #222924;
-  --color-success-foreground: #B6FFCE;
-  --color-warning: #291C0F;
-  --color-warning-foreground: #FF8400;
-  --destructive: #FF5C33;
-  --input: #2E2E2E;
-  --muted: #2E2E2E;
-  --muted-foreground: #B8B9B6;
-  --popover: #1A1A1A;
-  --popover-foreground: #FFFFFF;
-  --primary: #FF8400;
-  --primary-foreground: #111111;
+  --border: #EADFCD;
+  --card: #FFFFFF;
+  --card-foreground: #594B3D;
+  --color-error: #FBE7DF;
+  --color-error-foreground: #B5583F;
+  --color-info: #ECEFEA;
+  --color-info-foreground: #5F6A5F;
+  --color-success: #E6EBE4;
+  --color-success-foreground: #4F6A4F;
+  --color-warning: #F6ECDC;
+  --color-warning-foreground: #8A6533;
+  --destructive: #B5583F;
+  --input: #FFFFFF;
+  --muted: #F6EEE1;
+  --muted-foreground: #7A6E62;
+  --popover: #FFFFFF;
+  --popover-foreground: #594B3D;
+  --primary: #594B3D;
+  --primary-foreground: #FFF9EE;
   --radius-m: 16px;
   --radius-none: 0px;
   --radius-pill: 999px;
-  --ring: #666666;
-  --secondary: #2E2E2E;
-  --secondary-foreground: #FFFFFF;
-  --sidebar: #18181b;
-  --sidebar-accent: #2a2a30;
-  --sidebar-accent-foreground: #fafafa;
-  --sidebar-border: #ffffff1a;
-  --sidebar-foreground: #fafafa;
-  --sidebar-primary: #18181b;
-  --sidebar-primary-foreground: #fafafa;
-  --sidebar-ring: #71717a;
+  --ring: #D4BC9A;
+  --secondary: #F6EEE1;
+  --secondary-foreground: #594B3D;
+  --sand: #D4BC9A;
+  --sage: #838C83;
+  --clay: #B5583F;
+  --shadow-soft: 0px 1px 2px 0px rgba(89, 75, 61, 0.06), 0px 8px 24px -8px rgba(89, 75, 61, 0.14);
+  /* Sidebar: the app's brown glass screens */
+  --sidebar: #594B3D;
+  --sidebar-accent: rgba(255, 249, 238, 0.14);
+  --sidebar-accent-foreground: #FFF9EE;
+  --sidebar-border: rgba(255, 249, 238, 0.14);
+  --sidebar-foreground: rgba(255, 249, 238, 0.8);
+  --sidebar-primary: #594B3D;
+  --sidebar-primary-foreground: #FFF9EE;
+  --sidebar-ring: #D4BC9A;
   --white: #FFFFFF;
 }
 
@@ -47,11 +54,46 @@
     height: 100%;
   }
 
-  .font-primary {
-    font-family: var(--font-jetbrains), "JetBrains Mono", monospace;
+  body {
+    font-family: var(--font-raleway), "Raleway", sans-serif;
   }
 
-  .font-secondary {
-    font-family: var(--font-inter), "Inter", sans-serif;
+  ::selection {
+    background: rgba(212, 188, 154, 0.45);
   }
+
+  /* Headings and labels (app: Raleway ExtraBold) */
+  .font-primary {
+    font-family: var(--font-raleway), "Raleway", sans-serif;
+  }
+
+  h1.font-primary,
+  h2.font-primary {
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+
+  /* Body text */
+  .font-secondary {
+    font-family: var(--font-raleway), "Raleway", sans-serif;
+  }
+
+  input,
+  textarea,
+  select {
+    accent-color: var(--primary);
+  }
+}
+
+/* The DoYou wordmark, tinted with the brand's light gradient (sand → cream → sand). */
+.doyou-wordmark {
+  background: linear-gradient(90deg, #D4BC9A 0%, #FFF9EE 55%, #D4BC9A 100%);
+  -webkit-mask: url('/doyou-wordmark.png') left center / contain no-repeat;
+  mask: url('/doyou-wordmark.png') left center / contain no-repeat;
+  aspect-ratio: 804 / 169;
+}
+
+/* On light surfaces: the app logo's gradient (sand → profile → sage → sand). */
+.doyou-wordmark-brand {
+  background: linear-gradient(90deg, #D4BC9A 0%, #594B3D 35%, #838C83 70%, #D4BC9A 100%);
 }

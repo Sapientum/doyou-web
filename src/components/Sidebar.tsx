@@ -1,12 +1,12 @@
 "use client";
 
 import React, { useEffect, useState, useRef } from 'react';
-import { Mail, Flag, List, LayoutDashboard, ChevronDown, LogOut } from 'lucide-react';
+import { Mail, Flag, List, ChevronDown, LogOut, FileText, Settings, MailPlus, KeyRound } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 interface SidebarProps {
-    activeTab: 'support' | 'flagged' | 'hobbies';
+    activeTab: 'support' | 'flagged' | 'hobbies' | 'legal' | 'settings' | 'allowList' | 'verificationCodes';
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({ activeTab }) => {
@@ -52,30 +52,50 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab }) => {
     return (
         <div className="w-[280px] h-full bg-[var(--sidebar)] border-r border-[var(--sidebar-border)] flex flex-col gap-[24px] shrink-0">
             <div className="flex flex-col justify-center h-[88px] px-[32px] py-[24px] border-b border-[var(--sidebar-border)] gap-[8px]">
-                <div className="flex items-center gap-[8px]">
-                    <LayoutDashboard className="w-[32px] h-[32px] text-[var(--primary)]" />
-                    <span className="text-[18px] font-[700] text-[var(--primary)] font-primary">LUNARIS</span>
+                <div className="flex items-end gap-[10px]">
+                    <div className="doyou-wordmark w-[116px]" role="img" aria-label="DoYou" />
+                    <span className="text-[11px] font-[800] uppercase tracking-[0.2em] text-[var(--sidebar-foreground)] font-primary pb-[2px]">Admin</span>
                 </div>
             </div>
 
-            <div className="flex-1 flex flex-col px-[16px]">
-                <div className="flex items-center px-[16px] py-[16px]">
-                    <span className="text-[14px] text-[var(--sidebar-foreground)] font-primary leading-[1.14]">Admin Menu</span>
+            <div className="flex-1 flex flex-col px-[16px] min-h-0 overflow-y-auto">
+                <div className="flex items-center px-[16px] py-[16px] shrink-0">
+                    <span className="text-[11px] font-[800] uppercase tracking-[0.2em] text-[var(--sidebar-foreground)] opacity-70 font-primary leading-[1.14]">Menu</span>
                 </div>
 
-                <Link href="/" className={`flex items-center w-[248px] px-[16px] py-[12px] rounded-full gap-[16px] mb-[8px] ${activeTab === 'support' ? 'bg-[var(--sidebar-accent)] text-[var(--sidebar-accent-foreground)]' : 'bg-transparent text-[var(--sidebar-foreground)] hover:bg-[var(--sidebar-accent)]/50 transition-colors'}`}>
+                <Link href="/" className={`flex items-center w-[248px] px-[16px] py-[12px] rounded-full gap-[16px] mb-[8px] shrink-0 ${activeTab === 'support' ? 'bg-[var(--sidebar-accent)] text-[var(--sidebar-accent-foreground)] font-[600] shadow-[inset_0px_1px_0px_0px_rgba(255,255,255,0.18)]' : 'bg-transparent text-[var(--sidebar-foreground)] hover:bg-[var(--sidebar-accent)]/50 hover:text-[var(--sidebar-accent-foreground)] transition-colors'}`}>
                     <Mail className="w-[24px] h-[24px]" />
                     <span className="text-[16px] font-secondary leading-[1.5]">Support</span>
                 </Link>
 
-                <Link href="/flagged" className={`flex items-center w-[248px] px-[16px] py-[12px] rounded-full gap-[16px] mb-[8px] ${activeTab === 'flagged' ? 'bg-[var(--sidebar-accent)] text-[var(--sidebar-accent-foreground)]' : 'bg-transparent text-[var(--sidebar-foreground)] hover:bg-[var(--sidebar-accent)]/50 transition-colors'}`}>
+                <Link href="/flagged" className={`flex items-center w-[248px] px-[16px] py-[12px] rounded-full gap-[16px] mb-[8px] shrink-0 ${activeTab === 'flagged' ? 'bg-[var(--sidebar-accent)] text-[var(--sidebar-accent-foreground)] font-[600] shadow-[inset_0px_1px_0px_0px_rgba(255,255,255,0.18)]' : 'bg-transparent text-[var(--sidebar-foreground)] hover:bg-[var(--sidebar-accent)]/50 hover:text-[var(--sidebar-accent-foreground)] transition-colors'}`}>
                     <Flag className="w-[24px] h-[24px]" />
                     <span className="text-[16px] font-secondary leading-[1.5]">Flagged Content</span>
                 </Link>
 
-                <Link href="/hobbies" className={`flex items-center w-[248px] px-[16px] py-[12px] rounded-full gap-[16px] mb-[8px] ${activeTab === 'hobbies' ? 'bg-[var(--sidebar-accent)] text-[var(--sidebar-accent-foreground)]' : 'bg-transparent text-[var(--sidebar-foreground)] hover:bg-[var(--sidebar-accent)]/50 transition-colors'}`}>
+                <Link href="/hobbies" className={`flex items-center w-[248px] px-[16px] py-[12px] rounded-full gap-[16px] mb-[8px] shrink-0 ${activeTab === 'hobbies' ? 'bg-[var(--sidebar-accent)] text-[var(--sidebar-accent-foreground)] font-[600] shadow-[inset_0px_1px_0px_0px_rgba(255,255,255,0.18)]' : 'bg-transparent text-[var(--sidebar-foreground)] hover:bg-[var(--sidebar-accent)]/50 hover:text-[var(--sidebar-accent-foreground)] transition-colors'}`}>
                     <List className="w-[24px] h-[24px]" />
                     <span className="text-[16px] font-secondary leading-[1.5]">Manage Hobbies</span>
+                </Link>
+
+                <Link href="/legal" className={`flex items-center w-[248px] px-[16px] py-[12px] rounded-full gap-[16px] mb-[8px] shrink-0 ${activeTab === 'legal' ? 'bg-[var(--sidebar-accent)] text-[var(--sidebar-accent-foreground)] font-[600] shadow-[inset_0px_1px_0px_0px_rgba(255,255,255,0.18)]' : 'bg-transparent text-[var(--sidebar-foreground)] hover:bg-[var(--sidebar-accent)]/50 hover:text-[var(--sidebar-accent-foreground)] transition-colors'}`}>
+                    <FileText className="w-[24px] h-[24px]" />
+                    <span className="text-[16px] font-secondary leading-[1.5]">Legal Documents</span>
+                </Link>
+
+                <Link href="/settings" className={`flex items-center w-[248px] px-[16px] py-[12px] rounded-full gap-[16px] mb-[8px] shrink-0 ${activeTab === 'settings' ? 'bg-[var(--sidebar-accent)] text-[var(--sidebar-accent-foreground)] font-[600] shadow-[inset_0px_1px_0px_0px_rgba(255,255,255,0.18)]' : 'bg-transparent text-[var(--sidebar-foreground)] hover:bg-[var(--sidebar-accent)]/50 hover:text-[var(--sidebar-accent-foreground)] transition-colors'}`}>
+                    <Settings className="w-[24px] h-[24px]" />
+                    <span className="text-[16px] font-secondary leading-[1.5]">Settings</span>
+                </Link>
+
+                <Link href="/allowList" className={`flex items-center w-[248px] px-[16px] py-[12px] rounded-full gap-[16px] mb-[8px] shrink-0 ${activeTab === 'allowList' ? 'bg-[var(--sidebar-accent)] text-[var(--sidebar-accent-foreground)] font-[600] shadow-[inset_0px_1px_0px_0px_rgba(255,255,255,0.18)]' : 'bg-transparent text-[var(--sidebar-foreground)] hover:bg-[var(--sidebar-accent)]/50 hover:text-[var(--sidebar-accent-foreground)] transition-colors'}`}>
+                    <MailPlus className="w-[24px] h-[24px]" />
+                    <span className="text-[16px] font-secondary leading-[1.5]">Email Allowlist</span>
+                </Link>
+
+                <Link href="/verificationCodes" className={`flex items-center w-[248px] px-[16px] py-[12px] rounded-full gap-[16px] mb-[8px] shrink-0 ${activeTab === 'verificationCodes' ? 'bg-[var(--sidebar-accent)] text-[var(--sidebar-accent-foreground)] font-[600] shadow-[inset_0px_1px_0px_0px_rgba(255,255,255,0.18)]' : 'bg-transparent text-[var(--sidebar-foreground)] hover:bg-[var(--sidebar-accent)]/50 hover:text-[var(--sidebar-accent-foreground)] transition-colors'}`}>
+                    <KeyRound className="w-[24px] h-[24px]" />
+                    <span className="text-[16px] font-secondary leading-[1.5]">Verification Codes</span>
                 </Link>
             </div>
 
@@ -96,10 +116,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab }) => {
                 </div>
 
                 {isMenuOpen && (
-                    <div className="absolute bottom-[calc(100%-8px)] left-[16px] right-[16px] bg-[var(--card)] border border-[var(--border)] rounded-[var(--radius-m)] p-2 shadow-lg animate-in fade-in zoom-in-95 duration-200">
+                    <div className="absolute bottom-[calc(100%-8px)] left-[16px] right-[16px] bg-[var(--card)] border border-[var(--border)] rounded-[var(--radius-m)] p-2 shadow-[var(--shadow-soft)] animate-in fade-in zoom-in-95 duration-200">
                         <button
                             onClick={handleLogout}
-                            className="w-full flex items-center gap-3 px-4 py-3 text-sm font-secondary font-medium text-[var(--color-error-foreground)] hover:bg-[var(--color-error)]/20 rounded-lg transition-colors"
+                            className="w-full flex items-center gap-3 px-4 py-3 text-sm font-secondary font-medium text-[var(--color-error-foreground)] hover:bg-[var(--color-error)] rounded-lg transition-colors"
                         >
                             <LogOut className="w-4 h-4" />
                             Sign Out

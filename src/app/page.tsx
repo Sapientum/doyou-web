@@ -99,7 +99,7 @@ export default function Home() {
       </button>
     ),
     status: (
-      <span className={`text-[12px] px-[8px] py-[2px] rounded-full ${msg.read ? 'bg-[var(--sidebar-accent)] text-[var(--sidebar-accent-foreground)]' : 'bg-[var(--primary)] text-[var(--primary-foreground)]'}`}>
+      <span className={`text-[12px] px-[8px] py-[2px] rounded-full ${msg.read ? 'bg-[var(--muted)] text-[var(--muted-foreground)]' : 'bg-[var(--primary)] text-[var(--primary-foreground)]'}`}>
         {msg.read ? 'Read' : 'Unread'}
       </span>
     ),

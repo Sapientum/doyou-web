@@ -38,7 +38,7 @@ export default function ManageHobbiesPage() {
                             setHobbyToDelete(hobby);
                             setIsDeleteModalOpen(true);
                         }}
-                        className="h-[40px] px-[16px] py-[10px] rounded-full bg-red-50 text-red-600 border border-red-200 shadow-[0px_1px_1.75px_0px_#0000000d] flex items-center justify-center gap-[6px] hover:bg-red-100 transition-colors"
+                        className="h-[40px] px-[16px] py-[10px] rounded-full bg-[var(--color-error)] text-[var(--color-error-foreground)] border border-[var(--color-error-foreground)]/25 shadow-[0px_1px_1.75px_0px_#0000000d] flex items-center justify-center gap-[6px] hover:brightness-95 transition-colors"
                     >
                         <span className="text-[14px] font-[500] font-primary text-center leading-[1.428]">Delete</span>
                     </button>
@@ -145,7 +145,7 @@ export default function ManageHobbiesPage() {
                             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[var(--foreground)]"></div>
                         </div>
                     ) : error ? (
-                        <div className="p-4 bg-red-50 text-red-600 rounded-lg">
+                        <div className="p-4 bg-[var(--color-error)] text-[var(--color-error-foreground)] rounded-lg">
                             {error}
                         </div>
                     ) : (
@@ -153,7 +153,7 @@ export default function ManageHobbiesPage() {
                     )}
 
                     {isAddModalOpen && (
-                        <div className="absolute inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
+                        <div className="absolute inset-0 z-50 flex items-center justify-center bg-[var(--primary)]/40 backdrop-blur-sm">
                             <div className="w-[400px] bg-[var(--background)] rounded-2xl shadow-xl flex flex-col overflow-hidden border border-[var(--border)]">
                                 <div className="flex flex-row items-center justify-between px-[24px] py-[20px] border-b border-[var(--border)]">
                                     <h2 className="text-[20px] font-[600] text-[var(--foreground)] font-primary">
@@ -203,7 +203,7 @@ export default function ManageHobbiesPage() {
                     )}
 
                     {isDeleteModalOpen && (
-                        <div className="absolute inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
+                        <div className="absolute inset-0 z-50 flex items-center justify-center bg-[var(--primary)]/40 backdrop-blur-sm">
                             <div className="w-[400px] bg-[var(--background)] rounded-2xl shadow-xl flex flex-col overflow-hidden border border-[var(--border)]">
                                 <div className="flex flex-row items-center justify-between px-[24px] py-[20px] border-b border-[var(--border)]">
                                     <h2 className="text-[20px] font-[600] text-[var(--foreground)] font-primary">
@@ -233,7 +233,7 @@ export default function ManageHobbiesPage() {
                                         <button
                                             onClick={handleDeleteHobby}
                                             disabled={isSubmitting}
-                                            className="flex-1 h-[48px] rounded-full bg-red-600 text-white flex items-center justify-center hover:bg-red-700 transition-colors disabled:opacity-50"
+                                            className="flex-1 h-[48px] rounded-full bg-[var(--clay)] text-white flex items-center justify-center hover:brightness-110 transition-colors disabled:opacity-50"
                                         >
                                             {isSubmitting ? (
                                                 <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>

@@ -53,12 +53,14 @@ export default function LoginPage() {
     return (
         <div className="min-h-screen flex items-center justify-center bg-[var(--background)] p-4 relative overflow-hidden">
             {/* Decorative background elements */}
-            <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-[var(--primary)]/5 rounded-full blur-[100px] -z-10" />
-            <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-[var(--color-info)]/20 rounded-full blur-[100px] -z-10" />
+            {/* The app's soft sage and sand glows */}
+            <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-[var(--sage)]/25 rounded-full blur-[120px]" />
+            <div className="absolute bottom-1/4 right-1/4 w-[420px] h-[420px] bg-[var(--sand)]/40 rounded-full blur-[120px]" />
 
-            <div className="w-full max-w-md bg-[var(--card)] border border-[var(--border)] rounded-[var(--radius-m)] p-8 shadow-2xl relative z-10 backdrop-blur-sm">
-                <div className="text-center mb-8">
-                    <h1 className="text-3xl font-[600] text-[var(--foreground)] font-primary mb-2">Welcome Back</h1>
+            <div className="w-full max-w-md bg-[var(--card)] border border-[var(--border)] rounded-[24px] p-8 shadow-[var(--shadow-soft)] relative z-10 backdrop-blur-sm">
+                <div className="text-center mb-8 flex flex-col items-center">
+                    <div className="doyou-wordmark doyou-wordmark-brand w-[150px] mb-6" role="img" aria-label="DoYou" />
+                    <h1 className="text-3xl font-[600] text-[var(--foreground)] font-primary mb-2">Welcome back</h1>
                     <p className="text-[var(--muted-foreground)] font-secondary">Sign in to the DoYou admin dashboard</p>
                 </div>
 
@@ -70,7 +72,7 @@ export default function LoginPage() {
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                             required
-                            className="w-full bg-[var(--input)] border border-[var(--border)] rounded-[8px] px-4 py-3 text-[var(--foreground)] font-secondary placeholder:text-[var(--muted-foreground)] focus:outline-none focus:ring-1 focus:ring-[var(--primary)] transition-all"
+                            className="w-full bg-[var(--input)] border border-[var(--border)] rounded-full px-5 py-3 text-[var(--foreground)] font-secondary placeholder:text-[var(--muted-foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--ring)] transition-all"
                             placeholder="admin@doyou.com"
                         />
                     </div>
@@ -82,7 +84,7 @@ export default function LoginPage() {
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
                             required
-                            className="w-full bg-[var(--input)] border border-[var(--border)] rounded-[8px] px-4 py-3 text-[var(--foreground)] font-secondary placeholder:text-[var(--muted-foreground)] focus:outline-none focus:ring-1 focus:ring-[var(--primary)] transition-all"
+                            className="w-full bg-[var(--input)] border border-[var(--border)] rounded-full px-5 py-3 text-[var(--foreground)] font-secondary placeholder:text-[var(--muted-foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--ring)] transition-all"
                             placeholder="••••••••"
                         />
                     </div>
@@ -99,7 +101,7 @@ export default function LoginPage() {
                     <button
                         type="submit"
                         disabled={isLoading}
-                        className="w-full bg-[var(--primary)] text-[var(--primary-foreground)] font-[600] font-secondary py-3 rounded-[8px] hover:bg-[var(--primary)]/90 transition-colors disabled:opacity-70 flex justify-center items-center h-[52px]"
+                        className="w-full bg-[var(--primary)] text-[var(--primary-foreground)] font-[600] font-secondary py-3 rounded-full hover:bg-[var(--primary)]/90 transition-colors disabled:opacity-70 flex justify-center items-center h-[52px]"
                     >
                         {isLoading ? (
                             <div className="w-5 h-5 border-2 border-[var(--primary-foreground)]/30 border-t-[var(--primary-foreground)] rounded-full animate-spin" />
