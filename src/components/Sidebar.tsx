@@ -1,12 +1,12 @@
 "use client";
 
 import React, { useEffect, useState, useRef } from 'react';
-import { Mail, Flag, List, ChevronDown, LogOut, FileText, Settings, MailPlus, KeyRound } from 'lucide-react';
+import { Mail, Flag, Users, List, ChevronDown, LogOut, FileText, Settings, MailPlus, KeyRound } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 interface SidebarProps {
-    activeTab: 'support' | 'flagged' | 'hobbies' | 'legal' | 'settings' | 'allowList' | 'verificationCodes';
+    activeTab: 'support' | 'flagged' | 'users' | 'hobbies' | 'legal' | 'settings' | 'allowList' | 'verificationCodes';
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({ activeTab }) => {
@@ -71,6 +71,11 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab }) => {
                 <Link href="/flagged" className={`flex items-center w-[248px] px-[16px] py-[12px] rounded-full gap-[16px] mb-[8px] shrink-0 ${activeTab === 'flagged' ? 'bg-[var(--sidebar-accent)] text-[var(--sidebar-accent-foreground)] font-[600] shadow-[inset_0px_1px_0px_0px_rgba(255,255,255,0.18)]' : 'bg-transparent text-[var(--sidebar-foreground)] hover:bg-[var(--sidebar-accent)]/50 hover:text-[var(--sidebar-accent-foreground)] transition-colors'}`}>
                     <Flag className="w-[24px] h-[24px]" />
                     <span className="text-[16px] font-secondary leading-[1.5]">Flagged Content</span>
+                </Link>
+
+                <Link href="/users" className={`flex items-center w-[248px] px-[16px] py-[12px] rounded-full gap-[16px] mb-[8px] shrink-0 ${activeTab === 'users' ? 'bg-[var(--sidebar-accent)] text-[var(--sidebar-accent-foreground)] font-[600] shadow-[inset_0px_1px_0px_0px_rgba(255,255,255,0.18)]' : 'bg-transparent text-[var(--sidebar-foreground)] hover:bg-[var(--sidebar-accent)]/50 hover:text-[var(--sidebar-accent-foreground)] transition-colors'}`}>
+                    <Users className="w-[24px] h-[24px]" />
+                    <span className="text-[16px] font-secondary leading-[1.5]">Users</span>
                 </Link>
 
                 <Link href="/hobbies" className={`flex items-center w-[248px] px-[16px] py-[12px] rounded-full gap-[16px] mb-[8px] shrink-0 ${activeTab === 'hobbies' ? 'bg-[var(--sidebar-accent)] text-[var(--sidebar-accent-foreground)] font-[600] shadow-[inset_0px_1px_0px_0px_rgba(255,255,255,0.18)]' : 'bg-transparent text-[var(--sidebar-foreground)] hover:bg-[var(--sidebar-accent)]/50 hover:text-[var(--sidebar-accent-foreground)] transition-colors'}`}>
